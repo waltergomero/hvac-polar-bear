@@ -96,6 +96,12 @@ export default function TechnicianPage() {
       icon: '⚡',
       link: '/technician/wiring-diagrams',
     },
+    {
+      name: 'Thermostat Testing',
+      description: 'Complete testing procedures for all thermostat types',
+      icon: '🌡️',
+      link: '/technician/thermostat-testing',
+    },
   ];
 
   const getPriorityColor = (priority: string) => {
