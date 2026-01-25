@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { ToastContainer} from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+import SessionProvider from "@/components/SessionProvider";
+
 import "./globals.css";
 
 const geistSans = Geist({
@@ -27,7 +31,21 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <SessionProvider>
+          {children}
+          <ToastContainer
+            theme="colored"
+            position="top-center"
+            autoClose={5000}
+            hideProgressBar={false}
+            newestOnTop={false}
+            closeOnClick
+            rtl={false}
+            toastClassName="text-md"
+            pauseOnFocusLoss
+            pauseOnHover
+          />
+        </SessionProvider>
       </body>
     </html>
   );

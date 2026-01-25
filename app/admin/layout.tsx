@@ -15,13 +15,12 @@ export default function AdminLayout({
 }>) {
   return (
     <div className="min-h-screen bg-gray-100 flex flex-col">
-      <AdminHeader />
-
       <div className="flex flex-1">
         <AdminSidebar />
 
         {/* Main Content */}
         <main className="flex-1 flex flex-col">
+          <AdminHeader />
           <div className="flex-1 p-6">
             {children}
           </div>

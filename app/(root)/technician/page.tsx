@@ -61,6 +61,12 @@ export default function TechnicianPage() {
       link: '/technician/refrigerant-calculator',
     },
     {
+      name: 'Refrigerant Leak Detection',
+      description: 'Methods and procedures for detecting refrigerant leaks',
+      icon: '💨',
+      link: '/technician/refrigerant-leak-detection',
+    },
+    {
       name: 'Metering Device Lookup',
       description: 'Brand/model lookup table for piston vs TXV identification',
       icon: '🔍',
@@ -101,6 +107,18 @@ export default function TechnicianPage() {
       description: 'Complete testing procedures for all thermostat types',
       icon: '🌡️',
       link: '/technician/thermostat-testing',
+    },
+    {
+      name: 'Manufacturer Manuals',
+      description: 'Access technical documentation for all major brands',
+      icon: '📚',
+      link: '/technician/manufacturer-manuals',
+    },
+    {
+      name: 'Troubleshooting Guides',
+      description: 'Step-by-step diagnostic procedures for common problems',
+      icon: '🔍',
+      link: '/technician/troubleshooting-guides',
     },
   ];
 
@@ -419,33 +437,367 @@ export default function TechnicianPage() {
         {/* Resources Tab */}
         {activeTab === 'resources' && (
           <div className="space-y-6">
+            {/* Superheat Chart */}
             <div className="bg-white rounded-lg shadow-md p-6">
-              <h2 className="text-2xl font-bold text-gray-900 mb-6">Training & Resources</h2>
+              <h2 className="text-2xl font-bold text-gray-900 mb-4">Target Superheat Reference Chart</h2>
+              <p className="text-gray-600 mb-4 text-sm">Use for systems with fixed orifice/piston metering devices</p>
               
-              <div className="space-y-4">
-                <div className="border-l-4 border-blue-600 bg-blue-50 p-4 rounded-r-lg">
-                  <h3 className="font-bold text-gray-900 mb-2">📚 EPA Certification Resources</h3>
-                  <p className="text-gray-700 text-sm">Stay current with EPA regulations and certification requirements</p>
-                </div>
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="bg-blue-600 text-white">
+                      <th className="p-2 text-left font-semibold">Outdoor Temp (°F)</th>
+                      <th className="p-2 text-center font-semibold">50°F</th>
+                      <th className="p-2 text-center font-semibold">52°F</th>
+                      <th className="p-2 text-center font-semibold">54°F</th>
+                      <th className="p-2 text-center font-semibold">56°F</th>
+                      <th className="p-2 text-center font-semibold">58°F</th>
+                      <th className="p-2 text-center font-semibold">60°F</th>
+                      <th className="p-2 text-center font-semibold">62°F</th>
+                      <th className="p-2 text-center font-semibold">64°F</th>
+                      <th className="p-2 text-center font-semibold">66°F</th>
+                      <th className="p-2 text-center font-semibold">68°F</th>
+                      <th className="p-2 text-center font-semibold">70°F</th>
+                      <th className="p-2 text-center font-semibold">72°F</th>
+                      <th className="p-2 text-center font-semibold">74°F</th>
+                      <th className="p-2 text-center font-semibold">76°F</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr className="border-b hover:bg-blue-50">
+                      <td className="p-2 font-medium bg-gray-100">55°F</td>
+                      <td className="p-2 text-center">9°</td>
+                      <td className="p-2 text-center">12°</td>
+                      <td className="p-2 text-center">14°</td>
+                      <td className="p-2 text-center">17°</td>
+                      <td className="p-2 text-center">20°</td>
+                      <td className="p-2 text-center">23°</td>
+                      <td className="p-2 text-center">26°</td>
+                      <td className="p-2 text-center">29°</td>
+                      <td className="p-2 text-center">32°</td>
+                      <td className="p-2 text-center">35°</td>
+                      <td className="p-2 text-center">37°</td>
+                      <td className="p-2 text-center">40°</td>
+                      <td className="p-2 text-center">42°</td>
+                      <td className="p-2 text-center">45°</td>
+                    </tr>
+                    <tr className="border-b hover:bg-blue-50">
+                      <td className="p-2 font-medium bg-gray-100">60°F</td>
+                      <td className="p-2 text-center">7°</td>
+                      <td className="p-2 text-center">10°</td>
+                      <td className="p-2 text-center">12°</td>
+                      <td className="p-2 text-center">15°</td>
+                      <td className="p-2 text-center">18°</td>
+                      <td className="p-2 text-center">21°</td>
+                      <td className="p-2 text-center">24°</td>
+                      <td className="p-2 text-center">27°</td>
+                      <td className="p-2 text-center">30°</td>
+                      <td className="p-2 text-center">33°</td>
+                      <td className="p-2 text-center">35°</td>
+                      <td className="p-2 text-center">38°</td>
+                      <td className="p-2 text-center">40°</td>
+                      <td className="p-2 text-center">43°</td>
+                    </tr>
+                    <tr className="border-b hover:bg-blue-50">
+                      <td className="p-2 font-medium bg-gray-100">65°F</td>
+                      <td className="p-2 text-center">X°</td>
+                      <td className="p-2 text-center">6°</td>
+                      <td className="p-2 text-center">10°</td>
+                      <td className="p-2 text-center">13°</td>
+                      <td className="p-2 text-center">16°</td>
+                      <td className="p-2 text-center">19°</td>
+                      <td className="p-2 text-center">21°</td>
+                      <td className="p-2 text-center">24°</td>
+                      <td className="p-2 text-center">27°</td>
+                      <td className="p-2 text-center">30°</td>
+                      <td className="p-2 text-center">33°</td>
+                      <td className="p-2 text-center">36°</td>
+                      <td className="p-2 text-center">38°</td>
+                      <td className="p-2 text-center">41°</td>
+                    </tr>
+                    <tr className="border-b hover:bg-blue-50">
+                      <td className="p-2 font-medium bg-gray-100">70°F</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">7°</td>
+                      <td className="p-2 text-center">10°</td>
+                      <td className="p-2 text-center">13°</td>
+                      <td className="p-2 text-center">16°</td>
+                      <td className="p-2 text-center">19°</td>
+                      <td className="p-2 text-center">21°</td>
+                      <td className="p-2 text-center">24°</td>
+                      <td className="p-2 text-center">27°</td>
+                      <td className="p-2 text-center">30°</td>
+                      <td className="p-2 text-center">33°</td>
+                      <td className="p-2 text-center">36°</td>
+                      <td className="p-2 text-center">39°</td>
+                    </tr>
+                    <tr className="border-b hover:bg-blue-50">
+                      <td className="p-2 font-medium bg-gray-100">75°F</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">6°</td>
+                      <td className="p-2 text-center">9°</td>
+                      <td className="p-2 text-center">12°</td>
+                      <td className="p-2 text-center">15°</td>
+                      <td className="p-2 text-center">18°</td>
+                      <td className="p-2 text-center">21°</td>
+                      <td className="p-2 text-center">24°</td>
+                      <td className="p-2 text-center">28°</td>
+                      <td className="p-2 text-center">31°</td>
+                      <td className="p-2 text-center">34°</td>
+                      <td className="p-2 text-center">37°</td>
+                    </tr>
+                    <tr className="border-b hover:bg-blue-50">
+                      <td className="p-2 font-medium bg-gray-100">80°F</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">5°</td>
+                      <td className="p-2 text-center">8°</td>
+                      <td className="p-2 text-center">12°</td>
+                      <td className="p-2 text-center">14°</td>
+                      <td className="p-2 text-center">18°</td>
+                      <td className="p-2 text-center">21°</td>
+                      <td className="p-2 text-center">25°</td>
+                      <td className="p-2 text-center">28°</td>
+                      <td className="p-2 text-center">31°</td>
+                      <td className="p-2 text-center">35°</td>
+                    </tr>
+                    <tr className="border-b hover:bg-blue-50">
+                      <td className="p-2 font-medium bg-gray-100">85°F</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">8°</td>
+                      <td className="p-2 text-center">11°</td>
+                      <td className="p-2 text-center">15°</td>
+                      <td className="p-2 text-center">19°</td>
+                      <td className="p-2 text-center">22°</td>
+                      <td className="p-2 text-center">26°</td>
+                      <td className="p-2 text-center">30°</td>
+                      <td className="p-2 text-center">32°</td>                      
+                    </tr>
+                    <tr className="border-b hover:bg-blue-50">
+                      <td className="p-2 font-medium bg-gray-100">90°F</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">5°</td>
+                      <td className="p-2 text-center">9°</td>
+                      <td className="p-2 text-center">13°</td>
+                      <td className="p-2 text-center">16°</td>
+                      <td className="p-2 text-center">20°</td>
+                      <td className="p-2 text-center">24°</td>
+                      <td className="p-2 text-center">27°</td>
+                      <td className="p-2 text-center">30°</td>
+                    </tr>
+                    <tr className="border-b hover:bg-blue-50">
+                      <td className="p-2 font-medium bg-gray-100">95°F</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">6°</td>
+                      <td className="p-2 text-center">10°</td>
+                      <td className="p-2 text-center">14°</td>
+                      <td className="p-2 text-center">18°</td>
+                      <td className="p-2 text-center">22°</td>
+                      <td className="p-2 text-center">25°</td>
+                      <td className="p-2 text-center">28°</td>
+                    </tr>
+                    <tr className="border-b hover:bg-blue-50">
+                      <td className="p-2 font-medium bg-gray-100">100°F</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">8°</td>
+                      <td className="p-2 text-center">12°</td>
+                      <td className="p-2 text-center">15°</td>
+                      <td className="p-2 text-center">20°</td>
+                      <td className="p-2 text-center">23°</td>
+                      <td className="p-2 text-center">27°</td>
+                    </tr>
+                    <tr className="border-b hover:bg-blue-50">
+                      <td className="p-2 font-medium bg-gray-100">105°F</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">5°</td>
+                      <td className="p-2 text-center">9°</td>
+                      <td className="p-2 text-center">13°</td>
+                      <td className="p-2 text-center">17°</td>
+                      <td className="p-2 text-center">22°</td>
+                      <td className="p-2 text-center">26°</td>
+                    </tr>
+                    <tr className="border-b hover:bg-blue-50">
+                      <td className="p-2 font-medium bg-gray-100">110°F</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">6°</td>
+                      <td className="p-2 text-center">11°</td>
+                      <td className="p-2 text-center">15°</td>
+                      <td className="p-2 text-center">20°</td>
+                      <td className="p-2 text-center">25°</td>
+                    </tr>
+                    <tr className="border-b hover:bg-blue-50">
+                      <td className="p-2 font-medium bg-gray-100">115°F</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">8°</td>
+                      <td className="p-2 text-center">14°</td>
+                      <td className="p-2 text-center">18°</td>
+                      <td className="p-2 text-center">23°</td>
+                    </tr>
+                    <tr className="hover:bg-blue-50">
+                      <td className="p-2 font-medium bg-gray-100">120°F</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">X</td>
+                      <td className="p-2 text-center">5°</td>
+                      <td className="p-2 text-center">11°</td>
+                      <td className="p-2 text-center">16°</td>
+                      <td className="p-2 text-center">22°</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
 
-                <div className="border-l-4 border-green-600 bg-green-50 p-4 rounded-r-lg">
-                  <h3 className="font-bold text-gray-900 mb-2">🎥 Video Training Library</h3>
-                  <p className="text-gray-700 text-sm">Step-by-step installation and repair videos</p>
+              <div className="mt-4 grid md:grid-cols-3 gap-4">
+                <div className="bg-green-50 border border-green-200 rounded-lg p-3">
+                  <p className="text-sm font-semibold text-green-800 mb-1">✓ Normal Range</p>
+                  <p className="text-xs text-green-700">Superheat within ±2° of chart value</p>
                 </div>
-
-                <div className="border-l-4 border-purple-600 bg-purple-50 p-4 rounded-r-lg">
-                  <h3 className="font-bold text-gray-900 mb-2">📖 Manufacturer Manuals</h3>
-                  <p className="text-gray-700 text-sm">Access technical documentation for all major brands</p>
+                <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-3">
+                  <p className="text-sm font-semibold text-yellow-800 mb-1">⚠️ High Superheat</p>
+                  <p className="text-xs text-yellow-700">May indicate low refrigerant charge</p>
                 </div>
-
-                <div className="border-l-4 border-orange-600 bg-orange-50 p-4 rounded-r-lg">
-                  <h3 className="font-bold text-gray-900 mb-2">🛠️ Troubleshooting Guides</h3>
-                  <p className="text-gray-700 text-sm">Common problems and solutions for all HVAC systems</p>
+                <div className="bg-red-50 border border-red-200 rounded-lg p-3">
+                  <p className="text-sm font-semibold text-red-800 mb-1">⚠️ Low Superheat</p>
+                  <p className="text-xs text-red-700">May indicate overcharge or restriction</p>
                 </div>
+              </div>
+            </div>
 
-                <div className="border-l-4 border-red-600 bg-red-50 p-4 rounded-r-lg">
-                  <h3 className="font-bold text-gray-900 mb-2">⚠️ Safety Protocols</h3>
-                  <p className="text-gray-700 text-sm">Safety guidelines and OSHA compliance resources</p>
+            {/* Subcooling Chart */}
+            <div className="bg-white rounded-lg shadow-md p-6">
+              <h2 className="text-2xl font-bold text-gray-900 mb-4">Subcooling Reference Chart</h2>
+              <p className="text-gray-600 mb-4 text-sm">Use for systems with TXV (Thermostatic Expansion Valve)</p>
+              <div className="text-gray-600 font-semibold mb-4 text-sm bg-amber-300 p-2 rounded">
+                NOTE: Target subcooling is specified by the manufacturer. If unavailable, use 11°F as a safe, general estimate.
+              </div>
+              
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="bg-green-600 text-white">
+                      <th className="p-3 text-left font-semibold">Refrigerant Type</th>
+                      <th className="p-3 text-center font-semibold">Target Subcooling</th>
+                      <th className="p-3 text-left font-semibold">Notes</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr className="border-b hover:bg-green-50">
+                      <td className="p-3 font-medium bg-gray-100">R-410A</td>
+                      <td className="p-3 text-center font-bold text-green-700">8-12°F</td>
+                      <td className="p-3 text-sm text-gray-600">Most common residential</td>
+                    </tr>
+                    <tr className="border-b hover:bg-green-50">
+                      <td className="p-3 font-medium bg-gray-100">R-22</td>
+                      <td className="p-3 text-center font-bold text-green-700">10-15°F</td>
+                      <td className="p-3 text-sm text-gray-600">Legacy systems (phased out)</td>
+                    </tr>
+                    <tr className="border-b hover:bg-green-50">
+                      <td className="p-3 font-medium bg-gray-100">R-32</td>
+                      <td className="p-3 text-center font-bold text-green-700">8-12°F</td>
+                      <td className="p-3 text-sm text-gray-600">Next-gen low GWP</td>
+                    </tr>
+                     <tr className="hover:bg-green-50">
+                      <td className="p-3 font-medium bg-gray-100">R-454B</td>
+                      <td className="p-3 text-center font-bold text-green-700">8-12°F</td>
+                      <td className="p-3 text-sm text-gray-600">Replacing R‑410A in many 2026+ systems</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="mt-6 bg-blue-50 border border-blue-200 rounded-lg p-4">
+                <h3 className="font-bold text-blue-900 mb-3">📋 How to Measure Subcooling:</h3>
+                <ol className="space-y-2 text-sm text-blue-800">
+                  <li className="flex items-start">
+                    <span className="font-bold mr-2">1.</span>
+                    <span>Measure liquid line temperature at the condenser outlet (before filter drier)</span>
+                  </li>
+                  <li className="flex items-start">
+                    <span className="font-bold mr-2">2.</span>
+                    <span>Measure liquid line pressure and convert to saturation temperature</span>
+                  </li>
+                  <li className="flex items-start">
+                    <span className="font-bold mr-2">3.</span>
+                    <span>Subcooling = Saturation Temperature - Liquid Line Temperature</span>
+                  </li>
+                  <li className="flex items-start">
+                    <span className="font-bold mr-2">4.</span>
+                    <span>Compare result to target range for the refrigerant type</span>
+                  </li>
+                </ol>
+              </div>
+
+              <div className="mt-4 grid md:grid-cols-3 gap-4">
+                <div className="bg-green-50 border border-green-200 rounded-lg p-3">
+                  <p className="text-sm font-semibold text-green-800 mb-1">✓ Normal Subcooling</p>
+                  <p className="text-xs text-green-700">System properly charged</p>
+                </div>
+                <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-3">
+                  <p className="text-sm font-semibold text-yellow-800 mb-1">⚠️ High Subcooling</p>
+                  <p className="text-xs text-yellow-700">May indicate overcharge</p>
+                </div>
+                <div className="bg-red-50 border border-red-200 rounded-lg p-3">
+                  <p className="text-sm font-semibold text-red-800 mb-1">⚠️ Low Subcooling</p>
+                  <p className="text-xs text-red-700">May indicate undercharge or restriction</p>
                 </div>
               </div>
             </div>

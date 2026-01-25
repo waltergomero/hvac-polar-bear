@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 // Signup schema
-export const signupSchema = z.object({
+export const signUpSchema = z.object({
   first_name: z
     .string()
     .min(1, 'First name is required')
@@ -35,7 +35,7 @@ export const signupSchema = z.object({
 });
 
 // Signin schema
-export const signinSchema = z.object({
+export const signInSchema = z.object({
   email: z
     .string()
     .min(1, 'Email is required')
@@ -96,7 +96,7 @@ export const changePasswordSchema = z.object({
 });
 
 // Type exports
-export type SignupInput = z.infer<typeof signupSchema>;
-export type SigninInput = z.infer<typeof signinSchema>;
+export type SignUpFormData = z.infer<typeof signUpSchema>;
+export type SignInFormData = z.infer<typeof signInSchema>;
 export type UpdateProfileInput = z.infer<typeof updateProfileSchema>;
 export type ChangePasswordInput = z.infer<typeof changePasswordSchema>;
